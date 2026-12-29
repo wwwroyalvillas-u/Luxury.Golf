@@ -181,7 +181,7 @@
     const layers = S.map((s, i) => {
       if (i === 0) return $('.shot', shots);
       const el = document.createElement('div');
-      el.className = 'shot';
+      el.className = s.look ? `shot ${s.look}` : 'shot';
       return shots.appendChild(el);
     });
     const vids = [];
