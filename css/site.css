@@ -182,6 +182,7 @@ td { text-align: right; padding-left: 1rem; white-space: nowrap; }
 .stat b { display: block; font: 400 clamp(2.4rem, 5vw, 4rem)/1 var(--display); }
 .stat span { display: block; margin-top: .6rem; font-weight: 500; }
 .stat em, .quote em { display: block; font-style: normal; font-size: .9rem; color: var(--gold); }
+.about:has(+ [hidden]) { padding-bottom: clamp(4rem, 9vw, 7.5rem); }
 
 /* testimonials */
 .car { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; min-height: 260px; }
@@ -194,7 +195,9 @@ td { text-align: right; padding-left: 1rem; white-space: nowrap; }
 .car-ctl button { min-width: 48px; height: 48px; padding: 0 1rem; background: none; border: 1px solid var(--sage); font: 500 1rem var(--body); color: inherit; cursor: pointer; }
 .car-ctl button:hover { border-color: var(--ink); }
 
-/* contact */
+/* contact: swaps shade while testimonials are hidden, so white and mist still alternate */
+#testimonials[hidden] ~ .contact { --bg: var(--mist); --alt: var(--paper); }
+main:has(#testimonials[hidden]) ~ footer { --bg: var(--paper); }
 .contact-in { display: grid; grid-template-columns: 5fr 7fr; gap: 3rem clamp(2rem, 7vw, 7rem); }
 .contact-in > div > p { color: var(--soft); margin-top: 1rem; }
 .direct { list-style: none; padding: 0; margin-top: 2.5rem; }
@@ -205,7 +208,7 @@ td { text-align: right; padding-left: 1rem; white-space: nowrap; }
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-content: start; }
 form label { font-weight: 500; min-width: 0; }
 .wide, .modes { grid-column: 1 / -1; }
-input:not([type=radio]), select, textarea { display: block; width: 100%; min-width: 0; margin-top: .4rem; min-height: 50px; padding: .75rem .9rem; font: 400 1rem var(--body); color: var(--ink); background: var(--mist); border: 1px solid var(--sage); border-radius: 0; }
+input:not([type=radio]), select, textarea { display: block; width: 100%; min-width: 0; margin-top: .4rem; min-height: 50px; padding: .75rem .9rem; font: 400 1rem var(--body); color: var(--ink); background: var(--alt); border: 1px solid var(--sage); border-radius: 0; }
 textarea { resize: vertical; }
 .modes { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; }
 .modes input { position: absolute; opacity: 0; }
