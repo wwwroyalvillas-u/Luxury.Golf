@@ -62,6 +62,14 @@
     </tbody></table>`;
   };
 
+  /* ---------- sample entries are never shown; a section with nothing real is hidden ---------- */
+  for (const [key, box] of [['stats', '.stats'], ['testimonials', '#testimonials']]) {
+    D[key] = D[key].filter(x => !x.sample);
+    if (D[key].length) continue;
+    $(box).hidden = true;
+    $(`[data-island=${key}]`).removeAttribute('data-island');
+  }
+
   /* ---------- islands: each is built only when you scroll near it ---------- */
   const ofType = t => D.properties.filter(p => p.type === t);
   const islands = {
