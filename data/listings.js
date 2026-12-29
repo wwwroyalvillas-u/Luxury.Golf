@@ -32,20 +32,22 @@ window.LG = {
       from: 0, to: 10, speed: 1
     },
     {
-      tab: 'Stud farm', caption: 'Horses for neighbours',
-      text: 'The stud farm lies within the same campus. Children can learn to ride, mornings start with a walk past the paddocks, and open pasture stays part of the view from home.',
+      tab: 'Stud farm', caption: 'The morning ride',
+      text: 'A good horse, open air and nobody in a hurry. The stud farm lies within the same campus, so children can learn to ride close to home and a morning in the saddle needs no planning.',
       link: ['See what is on campus', '#recommended'],
-      poster: 'https://images.pexels.com/videos/12418248/pexels-photo-12418248.jpeg',
-      video: ['https://videos.pexels.com/video-files/12418248/12418248-hd_1280_720_24fps.mp4', 'https://videos.pexels.com/video-files/12418248/12418248-sd_960_540_24fps.mp4', 'https://videos.pexels.com/video-files/12418248/12418248-sd_640_360_24fps.mp4'],
-      from: 0, to: 12, speed: 1
+      poster: 'https://images.pexels.com/videos/31264429/horse-lake-stroll-31264429.jpeg',
+      video: ['https://videos.pexels.com/video-files/31264429/13351896_1920_1080_30fps.mp4', 'https://videos.pexels.com/video-files/31264429/13351894_1280_720_30fps.mp4', 'https://videos.pexels.com/video-files/31264429/13351892_960_540_30fps.mp4'],
+      look: 'ride', /* framing in site.css that keeps the rider clear of the text box; delete if you change this clip */
+      from: 0, to: 13, speed: 1.2
     },
     {
       tab: 'Club house', caption: 'Exclusive club house',
-      text: 'Broad verandahs beside the water, and a place to meet after the last hole. The club house is where the whole campus comes together, and membership is part of every bungalow price.',
+      text: 'Clean modern lines, walls of glass and a long pool beside the lawn. The club house is where the whole campus meets after the last hole, and membership is part of every bungalow price.',
       link: ['Ask about club membership', '#contact'], ask: 'I would like to know more about the club house and membership.',
-      poster: 'https://images.pexels.com/videos/41452439/architecture-chaingrai-fivestar-hotel-41452439.jpeg',
-      video: ['https://videos.pexels.com/video-files/41452439/17773621_1280_720_30fps.mp4', 'https://videos.pexels.com/video-files/41452439/17773621_1280_720_30fps.mp4', 'https://videos.pexels.com/video-files/41452439/17773620_960_540_30fps.mp4'],
-      from: 0, to: 13, speed: 1
+      poster: 'https://images.pexels.com/videos/39576513/architecture-beach-exterior-home-39576513.jpeg',
+      video: ['https://videos.pexels.com/video-files/39576513/16868106_1920_1080_30fps.mp4', 'https://videos.pexels.com/video-files/39576513/16868103_1280_720_30fps.mp4', 'https://videos.pexels.com/video-files/39576513/16868099_960_540_30fps.mp4'],
+      look: 'club', /* framing in site.css for this clip; delete if you change it */
+      from: 1.8, to: 7.1, speed: 0.6
     }
   ],
 
