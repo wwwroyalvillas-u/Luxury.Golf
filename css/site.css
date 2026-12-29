@@ -74,6 +74,15 @@ nav .btn { padding: .8rem 1.2rem; }
 .shot img, .shot video { object-fit: cover; background: none; }
 /* golf scene: closer framing keeps the shot on the course */
 .shot:first-child > * { transform: scale(1.3); transform-origin: 100% 100%; }
+/* riding scene: mirrored and moved right, so the rider stays clear of the text box */
+.shot.ride > * { transform: scale(-1.25, 1.25); transform-origin: 55.56% 60%; }
+/* club house: trims the post at the left edge of the clip */
+.shot.club > * { transform: scale(1.12); transform-origin: 100% 60%; }
+/* tall screens: both scenes sit above the text box and fade out behind it */
+@media (max-aspect-ratio: 1/1) {
+  .shot.ride > *, .shot.club > * { height: 60%; bottom: auto; transform: none; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  .shot.ride > * { transform: scaleX(-1); transform-origin: 50% 50%; }
+}
 .shot video { opacity: 0; transition: opacity .7s; }
 .shot video.live { opacity: 1; }
 .shots::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(rgb(255 255 255 / .88), rgb(255 255 255 / .7) 9%, rgb(255 255 255 / .08) 24%, rgb(255 255 255 / .08) 60%, rgb(255 255 255 / .82) 87%, rgb(255 255 255 / .92)); }
