@@ -44,8 +44,11 @@ a { color: inherit; }
 /* header */
 .top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
 .top-in { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-.mark { display: inline-flex; align-items: center; gap: .6rem; font: 400 1.45rem/1 var(--display); text-decoration: none; }
-.mark svg { height: 1.6rem; }
+.mark { display: inline-flex; --logo-a: #0e5a3a; --logo-b: #5e9c7b; }
+.mark svg { height: 62px; aspect-ratio: 468 / 226; }
+.lg-a { fill: var(--logo-a); transition: fill .4s; }
+.lg-b { fill: var(--logo-b); transition: fill .4s; }
+.js .top.over:not(:has(nav.open)) .mark, .foot .mark { --logo-a: #fff; --logo-b: #a9d0ba; }
 nav { display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem); }
 nav a { text-decoration: none; font-size: 1rem; white-space: nowrap; }
 nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: .4em; }
@@ -211,7 +214,8 @@ textarea { resize: vertical; }
 
 footer { background: #0d1c15; color: #c6d3c9; }
 .foot { display: grid; grid-template-columns: 1fr 1.3fr 1.7fr; gap: 2rem 3rem; padding-block: 3rem; }
-.foot .mark { color: #fff; align-items: start; }
+.foot .mark { align-items: start; }
+.foot .mark svg { height: 96px; }
 .small { font-size: .9rem; }
 .dock { display: none; }
 
