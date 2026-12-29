@@ -97,7 +97,7 @@ window.LG = {
   },
 
   /* SAMPLE FIGURES. Replace with your real numbers, then delete
-     `sample: true` to remove the "Sample figure" tag from the card. */
+     `sample: true` to show it. Sample entries stay hidden on the website. */
   stats: [
     { value: 250, suffix: '+', label: 'Listings done', sample: true },
     { value: 1200, suffix: '+', label: 'Daily visits', sample: true },
@@ -105,7 +105,8 @@ window.LG = {
   ],
 
   /* SAMPLE TESTIMONIALS. Replace with real words from real clients (with
-     their permission), then delete `sample: true`. */
+     their permission), then delete `sample: true` to show them. Sample
+     entries stay hidden on the website. */
   testimonials: [
     { quote: 'We saw three sizes in one morning and had the full price, charges included, before lunch.', name: 'Client name', detail: 'Golf bungalow buyer', sample: true },
     { quote: 'The payment plan was explained clearly and nothing was added to it afterwards.', name: 'Client name', detail: 'Golf bungalow buyer', sample: true },
