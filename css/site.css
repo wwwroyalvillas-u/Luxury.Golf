@@ -2,6 +2,8 @@
   /* the only two backgrounds */
   --paper: #fff;
   --mist: #eaf0ea;
+  /* header: one solid light grey on every part of the page */
+  --bar: #eceeed;
   /* text and lines */
   --ink: #46564c;
   --soft: #5d6c62;
@@ -51,7 +53,7 @@ a { color: inherit; }
 .link:hover { text-decoration-thickness: 2px; }
 
 /* header */
-.top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 10; background: var(--bar); border-bottom: 1px solid #dcdfdd; }
 .top-in { display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .mark { display: inline-flex; --logo-a: #4b7a62; --logo-b: #93bca4; }
 .mark svg { height: 62px; aspect-ratio: 468 / 226; }
@@ -64,9 +66,7 @@ nav .btn { padding: .8rem 1.2rem; }
 .menu-btn { display: none; font: 500 1rem var(--body); background: none; border: 0; padding: .75rem 0 .75rem 1rem; color: inherit; cursor: pointer; }
 
 /* drone film */
-.top { transition: background .4s, color .4s, border-color .4s; }
-.js .top.over:not(:has(nav.open)) { background: transparent; border-color: transparent; }
-.film { position: relative; margin-top: -73px; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: var(--mist); }
+.film { position: relative; height: calc(100vh - 73px); height: calc(100svh - 73px); min-height: 547px; overflow: hidden; background: var(--mist); }
 .shots, .shot, .shot > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .shot { opacity: 0; transform: scale(1.12); transition: opacity 1.3s ease, transform 1.6s cubic-bezier(.2, .6, .2, 1), visibility 0s 1.6s; visibility: hidden; }
 .shot.on { opacity: 1; transform: none; visibility: visible; z-index: 1; transition-delay: 0s; }
@@ -85,7 +85,7 @@ nav .btn { padding: .8rem 1.2rem; }
 }
 .shot video { opacity: 0; transition: opacity .7s; }
 .shot video.live { opacity: 1; }
-.shots::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(rgb(255 255 255 / .88), rgb(255 255 255 / .7) 9%, rgb(255 255 255 / .08) 24%, rgb(255 255 255 / .08)); }
+.shots::after { content: ''; position: absolute; inset: 0; z-index: 2; background: rgb(255 255 255 / .08); }
 .film-in { position: absolute; inset: auto 0 0; z-index: 3; padding-bottom: 1.75rem; }
 .glass { display: grid; max-width: 580px; padding: clamp(1.25rem, 2.4vw, 2rem); background: rgb(255 255 255 / .2); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
 /* boxes over the film are 80% see-through; the soft halo keeps the words readable */
@@ -257,7 +257,7 @@ dialog::backdrop { background: rgb(234 240 234 / .86); }
 
 @media (max-width: 1080px) {
   .menu-btn { display: block; }
-  nav { display: none; position: absolute; inset: 72px 0 auto; flex-direction: column; align-items: stretch; gap: 0; background: var(--paper); padding: .5rem var(--pad) 1.5rem; border-bottom: 1px solid var(--line); }
+  nav { display: none; position: absolute; inset: 72px 0 auto; flex-direction: column; align-items: stretch; gap: 0; background: var(--bar); padding: .5rem var(--pad) 1.5rem; border-bottom: 1px solid var(--line); }
   nav.open { display: flex; }
   nav a:not(.btn) { padding: .85rem 0; font-size: 1.15rem; border-bottom: 1px solid var(--line); }
   nav .btn { margin-top: 1.25rem; text-align: center; padding: 1rem; }
