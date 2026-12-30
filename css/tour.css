@@ -6,20 +6,26 @@
 .tour-golfer { position: absolute; left: 0; top: -12%; width: 100%; height: 100%; object-fit: cover; object-position: 38% 50%; transform-origin: 52% 55%; pointer-events: none; filter: brightness(1.16) saturate(.95); -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
 @media (max-aspect-ratio: 1/1) { .tour-golfer { top: 0; height: 67%; object-position: 33% 50%; } }
 .tour-in { position: absolute; inset: auto 0 0; padding: 0 max(1.25rem, calc((100% - 1240px) / 2)) 1.25rem; }
+/* boxes are 80% see-through; the soft halo keeps the words readable */
+.tour-in { color: #1f2d25; font-weight: 500; text-shadow: 0 0 2px rgb(255 255 255 / .95), 0 0 5px rgb(255 255 255 / .85), 0 0 12px rgb(255 255 255 / .7); }
+/* the theatre is dark, so its words are white */
+.tour-in:has(.tour-say > :nth-child(5).on) { color: #fff; text-shadow: 0 1px 3px rgb(20 32 25 / .85), 0 0 10px rgb(20 32 25 / .7), 0 0 22px rgb(20 32 25 / .5); }
+.tour-in:has(.tour-say > :nth-child(5).on) .tour-tabs b { background: #fff; }
+.tour-in:has(.tour-say > :nth-child(5).on) .tour-tabs i { background: rgb(255 255 255 / .32); }
 .tour-say { display: grid; width: fit-content; max-width: min(440px, 100%); }
-.tour-say > div { grid-area: 1 / 1; align-self: end; justify-self: start; box-sizing: border-box; padding: 1rem 1.35rem 1.1rem; background: rgb(255 255 255 / .78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: 0; transform: translateY(10px); visibility: hidden; transition: opacity .6s, transform .6s, visibility 0s .6s; }
+.tour-say > div { grid-area: 1 / 1; align-self: end; justify-self: start; box-sizing: border-box; padding: 1rem 1.35rem 1.1rem; background: rgb(255 255 255 / .2); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); opacity: 0; transform: translateY(10px); visibility: hidden; transition: opacity .6s, transform .6s, visibility 0s .6s; }
 .tour-say > .on { opacity: 1; transform: none; visibility: visible; transition-delay: .25s, .25s, 0s; }
 .tour-say h3 { margin: 0 0 .2rem; font: 400 clamp(1.45rem, 2.4vw, 1.9rem)/1.2 Marcellus, Georgia, serif; }
 .tour-say p { margin: 0; }
-.tour-bar { display: flex; gap: 1rem; align-items: center; margin-top: 1rem; padding: .3rem .9rem; background: rgb(255 255 255 / .78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.tour-bar { display: flex; gap: 1rem; align-items: center; margin-top: 1rem; padding: .3rem .9rem; background: rgb(255 255 255 / .2); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
 .tour-tabs { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .75rem; min-width: 0; }
-.tour-bar button { min-height: 44px; padding: .4rem 0; border: 0; background: none; color: inherit; font: 500 .9375rem/1.25 Figtree, system-ui, sans-serif; text-align: left; cursor: pointer; }
+.tour-bar button { min-height: 44px; padding: .4rem 0; border: 0; background: none; color: inherit; text-shadow: inherit; font: 600 .9375rem/1.25 Figtree, system-ui, sans-serif; text-align: left; cursor: pointer; }
 .tour-bar button:hover { text-decoration: underline; text-underline-offset: .3em; }
 .tour-bar button:focus-visible { outline: 2px solid #866342; outline-offset: 3px; }
-.tour-tabs i { display: block; height: 2px; margin-bottom: .45rem; background: #a9c4b1; }
+.tour-tabs i { display: block; height: 2px; margin-bottom: .45rem; background: rgb(255 255 255 / .6); }
 .tour-tabs b { display: block; height: 100%; background: #866342; transform: scaleX(0); transform-origin: 0 0; }
 .tour-play { min-width: 3.2rem; }
-.tour-note { width: fit-content; margin: .5rem 0 0; padding: .1rem .6rem; font-size: .8125rem; background: rgb(255 255 255 / .78); }
+.tour-note { width: fit-content; margin: .5rem 0 0; padding: .1rem .6rem; font-size: .8125rem; background: rgb(255 255 255 / .2); }
 .tour-wait { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font: 400 1.4rem/1.4 Marcellus, Georgia, serif; transition: opacity .8s; pointer-events: none; }
 .tour.ready .tour-wait { opacity: 0; }
 @media (max-width: 760px) {
