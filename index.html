@@ -20,6 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/tour.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Luxury.Golf","url":"https://luxury.golf/","telephone":"+91-9911967463","email":"Luxury.Golf@gmail.com","areaServed":["Noida","Delhi NCR"]}
@@ -96,6 +98,9 @@
       <div class="campus" data-island="campus"></div>
     </div>
   </section>
+
+  <!-- drone flight: golfer to bungalow and through its rooms; loads only when a visitor gets near it -->
+  <section class="tour" id="tour" data-tour aria-label="Animated drone flight from the golf course to a luxury bungalow and through its rooms"></section>
 
   <section class="wrap sec" id="bungalows">
     <div class="sec-head">
@@ -223,5 +228,6 @@
 
 <script src="data/listings.js" defer></script>
 <script src="js/site.js" defer></script>
+<script type="module" src="js/tour-player.js"></script>
 </body>
 </html>
