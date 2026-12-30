@@ -1,0 +1,31 @@
+/* the drone flight: works inside the main page or on its own */
+.tour { position: relative; overflow: hidden; height: 100vh; height: 100svh; min-height: 560px; background: linear-gradient(#dfe8ea, #f6ead6 55%, #c9d6b0); color: #3a4840; font: 400 1.0625rem/1.6 Figtree, system-ui, sans-serif; }
+.tour canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s; }
+.tour.ready canvas { opacity: 1; }
+/* the real golfer: lifted so his feet clear the bar, and faded into the course at the bottom */
+.tour-golfer { position: absolute; left: 0; top: -12%; width: 100%; height: 100%; object-fit: cover; object-position: 38% 50%; transform-origin: 52% 55%; pointer-events: none; filter: brightness(1.16) saturate(.95); -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
+@media (max-aspect-ratio: 1/1) { .tour-golfer { top: 0; height: 67%; object-position: 33% 50%; } }
+.tour-in { position: absolute; inset: auto 0 0; padding: 0 max(1.25rem, calc((100% - 1240px) / 2)) 1.25rem; }
+.tour-say { display: grid; width: fit-content; max-width: min(440px, 100%); }
+.tour-say > div { grid-area: 1 / 1; align-self: end; justify-self: start; box-sizing: border-box; padding: 1rem 1.35rem 1.1rem; background: rgb(255 255 255 / .78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: 0; transform: translateY(10px); visibility: hidden; transition: opacity .6s, transform .6s, visibility 0s .6s; }
+.tour-say > .on { opacity: 1; transform: none; visibility: visible; transition-delay: .25s, .25s, 0s; }
+.tour-say h3 { margin: 0 0 .2rem; font: 400 clamp(1.45rem, 2.4vw, 1.9rem)/1.2 Marcellus, Georgia, serif; }
+.tour-say p { margin: 0; }
+.tour-bar { display: flex; gap: 1rem; align-items: center; margin-top: 1rem; padding: .3rem .9rem; background: rgb(255 255 255 / .78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.tour-tabs { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .75rem; min-width: 0; }
+.tour-bar button { min-height: 44px; padding: .4rem 0; border: 0; background: none; color: inherit; font: 500 .9375rem/1.25 Figtree, system-ui, sans-serif; text-align: left; cursor: pointer; }
+.tour-bar button:hover { text-decoration: underline; text-underline-offset: .3em; }
+.tour-bar button:focus-visible { outline: 2px solid #866342; outline-offset: 3px; }
+.tour-tabs i { display: block; height: 2px; margin-bottom: .45rem; background: #a9c4b1; }
+.tour-tabs b { display: block; height: 100%; background: #866342; transform: scaleX(0); transform-origin: 0 0; }
+.tour-play { min-width: 3.2rem; }
+.tour-note { width: fit-content; margin: .5rem 0 0; padding: .1rem .6rem; font-size: .8125rem; background: rgb(255 255 255 / .78); }
+.tour-wait { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font: 400 1.4rem/1.4 Marcellus, Georgia, serif; transition: opacity .8s; pointer-events: none; }
+.tour.ready .tour-wait { opacity: 0; }
+@media (max-width: 760px) {
+  .tour-tabs { gap: .4rem; } .tour-tabs button { font-size: 0; min-height: 40px; } .tour-tabs i { margin: 0; height: 3px; }
+  .tour-say p { font-size: 1rem; line-height: 1.5; }
+}
+/* room for the Call / Book a visit bar on phones */
+@media (max-width: 640px) { .tour-in { padding-bottom: calc(56px + .75rem); } }
+@media (prefers-reduced-motion: reduce) { .tour canvas, .tour-say > div { transition: none; } }
