@@ -188,8 +188,8 @@
 
     function prepare(i, withVideo) {
       const s = S[i], el = layers[i];
-      if (!$('img', el)) el.innerHTML = `<img alt="" src="${s.poster}?auto=compress&cs=tinysrgb&w=1600">`;
-      if (!withVideo || vids[i]) return;
+      if (!$('img', el)) el.innerHTML = `<img alt="" src="${s.photo ? `${s.photo}?auto=format&fit=crop&w=${[2400, 1400, 1000][pick]}&q=75` : `${s.poster}?auto=compress&cs=tinysrgb&w=1600`}">`;
+      if (!withVideo || vids[i] || !s.video) return;
       const v = vids[i] = document.createElement('video');
       v.muted = v.playsInline = true;
       v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
@@ -203,6 +203,7 @@
     }
     const running = () => playing && visible && !document.hidden;
     function sync() {
+      root.classList.toggle('paused', !running());
       vids.forEach((v, i) => {
         if (!v || v.failed) return;
         if (i === cur && running()) {
@@ -217,6 +218,7 @@
     function go(i) {
       const prev = cur;
       cur = i; still = held = 0;
+      $('.film-note', root).textContent = S[i].note || 'Representative footage';
       prepare(i, playing);
       const v = vids[i];
       if (v && v.readyState && i !== prev) v.currentTime = S[i].from;
@@ -243,7 +245,7 @@
         if (k >= 1 || (live && v.ended)) {
           const nv = vids[next];
           held += dt;
-          if ((nv && nv.readyState >= 3) || (nv && nv.failed) || held > 5000) go(next);
+          if (S[next].photo || (nv && nv.readyState >= 3) || (nv && nv.failed) || held > 5000) go(next);
         }
       }
       requestAnimationFrame(frame);
