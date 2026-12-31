@@ -74,14 +74,21 @@ nav .btn { padding: .8rem 1.2rem; }
 .shot img, .shot video { object-fit: cover; background: none; }
 /* golf scene: closer framing keeps the shot on the course */
 .shot:first-child > * { transform: scale(1.3); transform-origin: 100% 100%; }
-/* riding scene: mirrored and moved right, so the rider stays clear of the text box */
-.shot.ride > * { transform: scale(-1.25, 1.25); transform-origin: 55.56% 60%; }
+/* bungalow: a still photo, so the camera drift is done here */
+.shot.lone img { object-position: 60% 55%; transform-origin: 70% 45%; }
+.shot.lone:is(.on, .off) img { animation: drift 11s linear both; }
+.film.paused .shot.lone img { animation-play-state: paused; }
+@keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.13); } }
+/* stud farm: keep the horizon in view */
+.shot.herd > * { object-position: 50% 0; }
 /* club house: trims the post at the left edge of the clip */
 .shot.club > * { transform: scale(1.12); transform-origin: 100% 60%; }
 /* tall screens: both scenes sit above the text box and fade out behind it */
 @media (max-aspect-ratio: 1/1) {
-  .shot.ride > *, .shot.club > * { height: 60%; bottom: auto; transform: none; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
-  .shot.ride > * { transform: scaleX(-1); transform-origin: 50% 50%; }
+  .shot.lone > *, .shot.herd > *, .shot.club > * { height: 60%; bottom: auto; transform: none; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  .shot.herd > * { object-position: 72% 0; }
+  .shot.lone > * { height: 48%; }
+  .shot.lone img { object-position: 78% 50%; transform-origin: 70% 70%; }
 }
 .shot video { opacity: 0; transition: opacity .7s; }
 .shot video.live { opacity: 1; }
@@ -102,10 +109,10 @@ nav .btn { padding: .8rem 1.2rem; }
 .tabs b { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: 0 0; }
 .film-play { min-width: 3.5rem; }
 /* white words where the picture behind them is darker; on tall screens the ride and club house boxes sit on a pale ground */
-.film:has(.shot:nth-child(-n + 2).on) :is(.glass, .film-bar, .film-note) { color: #fff; text-shadow: 0 1px 3px rgb(20 32 25 / .85), 0 0 10px rgb(20 32 25 / .7), 0 0 22px rgb(20 32 25 / .5); }
+.film:has(.shot:first-child.on) :is(.glass, .film-bar, .film-note) { color: #fff; text-shadow: 0 1px 3px rgb(20 32 25 / .85), 0 0 10px rgb(20 32 25 / .7), 0 0 22px rgb(20 32 25 / .5); }
 @media (min-aspect-ratio: 1/1) { .film:has(.shot.on) :is(.glass, .film-bar, .film-note) { color: #fff; text-shadow: 0 1px 3px rgb(20 32 25 / .85), 0 0 10px rgb(20 32 25 / .7), 0 0 22px rgb(20 32 25 / .5); } .film .tabs b { background: #fff; } .film .tabs i { background: rgb(255 255 255 / .32); } }
-@media (max-aspect-ratio: 1/1) { .film:has(.shot:nth-child(-n + 2).on) .tabs i { background: rgb(255 255 255 / .32); } }
-.film:has(.shot:nth-child(-n + 2).on) .tabs b { background: #fff; }
+@media (max-aspect-ratio: 1/1) { .film:has(.shot:first-child.on) .tabs i { background: rgb(255 255 255 / .32); } }
+.film:has(.shot:first-child.on) .tabs b { background: #fff; }
 .film-note { width: fit-content; margin-top: .5rem; padding: .1rem .6rem; font-size: .875rem; background: rgb(255 255 255 / .2); }
 
 /* introduction */
@@ -301,4 +308,5 @@ dialog::backdrop { background: rgb(234 240 234 / .86); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+  .film .shot.lone img { animation: none; }
 }
