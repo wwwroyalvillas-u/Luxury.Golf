@@ -13,7 +13,8 @@ window.LG = {
      `from`/`to` are seconds within the clip, `speed` 1 = normal.
      `video` holds one file for large screens, one for phones and one for slow
      connections. To use your own drone footage, put the file in a `media`
-     folder and write for example 'media/estate.mp4' in all three. */
+     folder and write for example 'media/estate.mp4' in all three.
+     A scene can also use photo instead of poster and ideo. */
   film: [
     {
       tab: 'Golf course', caption: 'It begins on the fairway',
@@ -27,18 +28,18 @@ window.LG = {
       tab: 'Bungalow', caption: 'A bungalow that stands alone',
       text: 'Lawn on every side and no shared walls. Five to eight rooms, a swimming pool a few steps from the door, and enough garden for the whole family to be outside together.',
       link: ['See bungalows and prices', '#bungalows'],
-      poster: 'https://images.pexels.com/videos/19119221/pexels-photo-19119221.jpeg',
-      video: ['https://videos.pexels.com/video-files/19119221/19119221-hd_1920_1080_50fps.mp4', 'https://videos.pexels.com/video-files/19119221/19119221-hd_1280_720_50fps.mp4', 'https://videos.pexels.com/video-files/19119221/19119221-sd_960_540_25fps.mp4'],
-      from: 0, to: 10, speed: 1
+      photo: 'https://images.unsplash.com/photo-1730382186479-20d2e2c4b58f', /* a still photo with a slow camera drift; Ronaldo Rizzutti, Unsplash License */
+      look: 'lone' /* framing in site.css for this photo; delete if you change it */
     },
     {
-      tab: 'Stud farm', caption: 'The morning ride',
-      text: 'A good horse, open air and nobody in a hurry. The stud farm lies within the same campus, so children can learn to ride close to home and a morning in the saddle needs no planning.',
+      tab: 'Stud farm', caption: 'Horses on open green',
+      text: 'Wide green paddocks, open air and horses at full stretch. The stud farm lies within the same campus, so children can learn to ride close to home and a morning in the saddle needs no planning.',
       link: ['See what is on campus', '#recommended'],
-      poster: 'https://images.pexels.com/videos/31264429/horse-lake-stroll-31264429.jpeg',
-      video: ['https://videos.pexels.com/video-files/31264429/13351896_1920_1080_30fps.mp4', 'https://videos.pexels.com/video-files/31264429/13351894_1280_720_30fps.mp4', 'https://videos.pexels.com/video-files/31264429/13351892_960_540_30fps.mp4'],
-      look: 'ride', /* framing in site.css that keeps the rider clear of the text box; delete if you change this clip */
-      from: 0, to: 13, speed: 1.2
+      poster: 'https://cdn.pixabay.com/video/2026/03/03/337896_large.jpg',
+      video: ['media/horses-large.mp4', 'media/horses-medium.mp4', 'media/horses-small.mp4'],
+      note: 'Artist’s impression', /* this clip is AI-generated (Pixabay 337896); delete the line when you use real footage */
+      look: 'herd', /* framing in site.css for this clip; delete if you change it */
+      from: 0, to: 5.4, speed: .7
     },
     {
       tab: 'Club house', caption: 'Exclusive club house',
