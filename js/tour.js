@@ -425,7 +425,7 @@ export async function createTour(canvas, { onReady, onTime } = {}) {
   bulb(0xffdcae, 42, 15, 0, 7.4, 1); bulb(0xffe2bd, 22, 14, 0, 6.5, -3.5); bulb(0xffc48c, 16, 12, -12.5, 3.1, 1.5); bulb(0xffd2a0, 9, 9, -12.5, 2.6, -7); bulb(0xfff0dc, 34, 16, 12.6, 4.1, -2); bulb(0xffdcb0, 9, 8, 13, 8.4, 2); bulb(0xffdcb0, 9, 8, -13, 8.4, 2);
 
   /* pictures: the theatre screen and the art in the hall */
-  const [film, art1, art2] = await Promise.all([picture('https://images.pexels.com/videos/31264429/horse-lake-stroll-31264429.jpeg?auto=compress&cs=tinysrgb&w=1400', dusk), picture(uns('1676295237635-73b61929e680', 900), dusk), picture(uns('1758573951451-a6d625f124de', 700), dusk)]);
+  const [film, art1, art2] = await Promise.all([picture('https://images.pexels.com/videos/31264429/horse-lake-stroll-31264429.jpeg?auto=compress&cs=tinysrgb&w=1400', dusk), picture(uns('1658670338968-c437a73e439d', 900), dusk), picture(uns('1758573951451-a6d625f124de', 700), dusk)]);
   const screen = hang(film, 8.4, 3.4, -12.5, Y0 + 2.3, -8.78, 0, 1.15, true);
   const canvasPic = (t, w, h, x, y, z, ry) => { hang(t, w, h, x, y, z, ry, .85, true); const d = Math.sin(ry), o = new THREE.Mesh(new THREE.BoxGeometry(w + .12, h + .12, .06), M.brass); o.position.set(x - d * .035, y, z - Math.cos(ry) * .035); o.rotation.y = ry; scene.add(o); };
   canvasPic(art1, 2.9, 1.75, -6.88, Y0 + 2.3, 0, Math.PI / 2); canvasPic(art2, 2.2, 2.6, 6.88, Y0 + 2.4, .2, -Math.PI / 2);
