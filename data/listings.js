@@ -23,13 +23,13 @@ window.LG = {
       link: ['Ask about club membership', '#contact'], ask: 'I would like to know more about the club house and membership.'
     },
     {
-      tab: 'Stud farm', caption: 'Horses on open green',
-      text: 'Wide paddocks, open air and horses at full stretch, all within the same campus.',
+      tab: 'Rooftop view', caption: 'The whole course below you',
+      text: 'Take a seat on the club rooftop. Fairways, water and trees run all the way to the horizon.',
       link: ['See what is on campus', '#recommended']
     },
     {
-      tab: 'The arrival', caption: 'The drive home is short',
-      text: 'Leave the car at the steps, with the fairway still in the mirror and the lights on inside.',
+      tab: 'The arrival', caption: 'Home is a short walk away',
+      text: 'Palm trees, wide steps and evening light on the glass. The fairway is still just behind you.',
       link: ['Book a visit', '#contact']
     },
     {
