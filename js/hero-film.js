@@ -13,11 +13,12 @@
     /* 1 the club house */
     { ch: 1, id: '29743154', file: { 1920: '12785061_1920_1080_30fps', 1280: '12785060_1280_720_30fps' }, from: 9, to: 15, speed: 1.15, push: [1.06, 1.2], at: '82% 45%', x: 78, grade: 'brightness(1.2) saturate(1.1) contrast(.97)' },
     { ch: 1, id: '8765009', file: '8765009-hd_#_25fps', from: 1.3, to: 7.4, speed: 1.1, push: [1, 1.1], at: '52% 60%', x: 51, grade: 'contrast(1.03)' },
-    /* 2 the stud farm: this clip is AI-generated (Pixabay 337896); delete the note when you use real footage */
-    { ch: 2, src: { 1920: 'media/horses-large.mp4', 1280: 'media/horses-medium.mp4' }, note: 'Artist’s impression', from: 0, to: 4.6, speed: .85, push: [1, 1.07], at: '50% 40%', x: 60, grade: 'contrast(1.02)' },
+    /* 2 the rooftop of the club, looking over the course */
+    { ch: 2, id: '10614144', file: '10614144-hd_#_30fps', from: .3, to: 5.2, speed: 1, push: [1.02, 1.1], at: '50% 30%', x: 60, grade: 'brightness(1.04) sepia(.1) saturate(1.05)' },
+    { ch: 2, id: '6230165', file: { 1920: '6230165-hd_2048_1080_25fps', 1280: '6230165-hd_1366_720_25fps' }, from: 3.5, to: 8, speed: .9, push: [1.12, 1.34], at: '92% 42%', x: 84, grade: 'brightness(1.08) saturate(1.3) sepia(.14)' },
+    { ch: 2, id: '17549067', file: '17549067-hd_#_60fps', from: .3, to: 7.6, speed: .95, push: [1, 1.08], at: '50% 60%', x: 45, grade: 'brightness(1.24) saturate(1.12) sepia(.1)' },
+    { ch: 2, id: '17549163', file: '17549163-hd_#_60fps', from: 1, to: 7, speed: .9, push: [1.02, 1.1], at: '60% 40%', x: 60, grade: 'brightness(1.1) saturate(1.05) sepia(.08)' },
     /* 3 the arrival */
-    { ch: 3, id: '8345152', file: '8345152-hd_#_25fps', from: 1, to: 5.6, speed: 1, push: [1.06, 1.16], at: '60% 55%', x: 50, grade: 'brightness(1.1) sepia(.12) saturate(1.08)' },
-    { ch: 3, id: '5098925', file: { 1920: '5098925-hd_1920_1080_30fps', 1280: '5098925-hd_1280_720_60fps' }, from: 6.2, to: 9.8, speed: .85, push: [1.2, 1.3], at: '52% 60%', x: 52, grade: 'saturate(.88) sepia(.08)' },
     { ch: 3, id: '39576506', file: { 1920: '16868196_1920_1080_30fps', 1280: '16868190_1280_720_30fps' }, from: .4, to: 5.4, speed: 1, push: [1.1, 1.34], at: '58% 55%', x: 56, grade: 'brightness(1.2) contrast(.96)' },
     { ch: 3, id: '39576524', file: { 1920: '16868200_1920_1080_30fps', 1280: '16868193_1280_720_30fps' }, from: 1, to: 5.4, speed: 1, push: [1.02, 1.14], at: '50% 45%', x: 50, grade: 'brightness(1.14) contrast(.96)' },
     /* 4 the bungalow */
