@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/hero-film.css">
 <link rel="stylesheet" href="css/tour.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script>document.documentElement.classList.add('js')</script>
@@ -49,12 +50,10 @@
 </header>
 
 <main id="main">
-  <section class="film" id="home" aria-label="Film of a golf course, a bungalow, a stud farm and the club house">
-    <div class="shots"><div class="shot on"><img alt="" fetchpriority="high" src="https://images.pexels.com/videos/10755051/pexels-photo-10755051.jpeg?auto=compress&cs=tinysrgb&w=1600"></div></div>
+  <section class="film cine" id="home" aria-label="Film: a putt drops, a flight along the fairway, a modern club house, champagne, running horses, and a modern bungalow with its garden and pool">
+    <div class="reel"></div>
     <div class="wrap film-in">
-      <div class="glass">
-        <div class="say on"><p class="cap">It begins on the fairway</p><p>Low sun, long shadows and a green waiting at the end of the walk. This is the view we look for first, because everything else about a golf home follows from the course in front of it.</p></div>
-      </div>
+      <div class="glass clean"><div class="say on"><p class="cap">The last putt drops</p><p>Golden light, a quiet green, and nobody waiting behind you. This is an ordinary evening when you live on the course.</p></div></div>
       <div class="film-bar" hidden>
         <div class="tabs"></div>
         <button type="button" class="film-play">Pause</button>
@@ -62,7 +61,6 @@
       <p class="film-note">Representative footage</p>
     </div>
   </section>
-
   <section class="hero" id="intro">
     <div class="hero-copy">
       <h1>Come home to the golf course</h1>
@@ -228,6 +226,7 @@
 
 <script src="data/listings.js" defer></script>
 <script src="js/site.js" defer></script>
+<script src="js/hero-film.js" defer></script>
 <script type="module" src="js/tour-player.js"></script>
 </body>
 </html>
