@@ -67,32 +67,6 @@ nav .btn { padding: .8rem 1.2rem; }
 
 /* drone film */
 .film { position: relative; height: calc(100vh - 73px); height: calc(100svh - 73px); min-height: 547px; overflow: hidden; background: var(--mist); }
-.shots, .shot, .shot > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.shot { opacity: 0; transform: scale(1.12); transition: opacity 1.3s ease, transform 1.6s cubic-bezier(.2, .6, .2, 1), visibility 0s 1.6s; visibility: hidden; }
-.shot.on { opacity: 1; transform: none; visibility: visible; z-index: 1; transition-delay: 0s; }
-.shot.off { opacity: 1; transform: scale(1.1); visibility: visible; transition-delay: 0s; }
-.shot img, .shot video { object-fit: cover; background: none; }
-/* golf scene: closer framing keeps the shot on the course */
-.shot:first-child > * { transform: scale(1.3); transform-origin: 100% 100%; }
-/* bungalow: a still photo, so the camera drift is done here */
-.shot.lone img { object-position: 60% 55%; transform-origin: 70% 45%; }
-.shot.lone:is(.on, .off) img { animation: drift 11s linear both; }
-.film.paused .shot.lone img { animation-play-state: paused; }
-@keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.13); } }
-/* stud farm: keep the horizon in view */
-.shot.herd > * { object-position: 50% 0; }
-/* club house: trims the post at the left edge of the clip */
-.shot.club > * { transform: scale(1.12); transform-origin: 100% 60%; }
-/* tall screens: both scenes sit above the text box and fade out behind it */
-@media (max-aspect-ratio: 1/1) {
-  .shot.lone > *, .shot.herd > *, .shot.club > * { height: 60%; bottom: auto; transform: none; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
-  .shot.herd > * { object-position: 72% 0; }
-  .shot.lone > * { height: 48%; }
-  .shot.lone img { object-position: 78% 50%; transform-origin: 70% 70%; }
-}
-.shot video { opacity: 0; transition: opacity .7s; }
-.shot video.live { opacity: 1; }
-.shots::after { content: ''; position: absolute; inset: 0; z-index: 2; background: rgb(255 255 255 / .08); }
 .film-in { position: absolute; inset: auto 0 0; z-index: 3; padding-bottom: 1.75rem; }
 .glass { display: grid; max-width: 580px; padding: clamp(1.25rem, 2.4vw, 2rem); background: rgb(255 255 255 / .2); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
 /* boxes over the film are 80% see-through; the soft halo keeps the words readable */
@@ -108,11 +82,6 @@ nav .btn { padding: .8rem 1.2rem; }
 .tabs i { display: block; height: 2px; margin-bottom: .65rem; background: var(--sage); }
 .tabs b { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: 0 0; }
 .film-play { min-width: 3.5rem; }
-/* white words where the picture behind them is darker; on tall screens the ride and club house boxes sit on a pale ground */
-.film:has(.shot:first-child.on) :is(.glass, .film-bar, .film-note) { color: #fff; text-shadow: 0 1px 3px rgb(20 32 25 / .85), 0 0 10px rgb(20 32 25 / .7), 0 0 22px rgb(20 32 25 / .5); }
-@media (min-aspect-ratio: 1/1) { .film:has(.shot.on) :is(.glass, .film-bar, .film-note) { color: #fff; text-shadow: 0 1px 3px rgb(20 32 25 / .85), 0 0 10px rgb(20 32 25 / .7), 0 0 22px rgb(20 32 25 / .5); } .film .tabs b { background: #fff; } .film .tabs i { background: rgb(255 255 255 / .32); } }
-@media (max-aspect-ratio: 1/1) { .film:has(.shot:first-child.on) .tabs i { background: rgb(255 255 255 / .32); } }
-.film:has(.shot:first-child.on) .tabs b { background: #fff; }
 .film-note { width: fit-content; margin-top: .5rem; padding: .1rem .6rem; font-size: .875rem; background: rgb(255 255 255 / .2); }
 
 /* introduction */
@@ -308,5 +277,4 @@ dialog::backdrop { background: rgb(234 240 234 / .86); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
-  .film .shot.lone img { animation: none; }
 }
