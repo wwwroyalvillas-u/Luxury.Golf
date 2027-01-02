@@ -5,7 +5,7 @@
    ===================================================================== */
 window.LG = {
   contact: {
-    phone: '9911967463',
+    phone: '9911967464',
     email: 'Luxury.Golf@gmail.com'
   },
 
@@ -72,12 +72,12 @@ window.LG = {
     { id: 'bungalow-1500-b', type: 'bungalow', sqyd: 1500, rooms: 6, name: 'Bungalow 1500 B', image: 'u:1613977257365-aaae5a9817ff', text: 'Indoor and outdoor living rooms that open into one another at the water.' },
     { id: 'bungalow-1500-c', type: 'bungalow', sqyd: 1500, rooms: 7, name: 'Bungalow 1500 C', image: 'u:1783125127199-860da9744dcc', text: 'Seven rooms under one long roof, with deep shade and a private lawn.' },
     { id: 'bungalow-2000-a', type: 'bungalow', sqyd: 2000, rooms: 7, name: 'Bungalow 2000 A', image: 'u:1670589953903-b4e2f17a70a9', text: 'Long planted balconies above a pool terrace made for large gatherings.' },
-    { id: 'bungalow-2000-b', type: 'bungalow', sqyd: 2000, rooms: 7, name: 'Bungalow 2000 B', image: 'p:7031595', text: 'A formal garden approach to a stone and timber front, seven rooms within.' },
-    { id: 'bungalow-acre-a', type: 'bungalow', sqyd: 4840, rooms: 8, name: 'One Acre A', image: 'p:7031602', text: 'Eight rooms set well back behind an acre of level lawn, with a pool.' },
-    { id: 'bungalow-acre-b', type: 'bungalow', sqyd: 4840, rooms: 8, name: 'One Acre B', image: 'u:1505843513577-22bb7d21e455', featured: true, text: 'A grand classical house with eight rooms, a pool and a true front lawn.' },
+    { id: 'bungalow-2000-b', type: 'bungalow', sqyd: 2000, rooms: 7, name: 'Bungalow 2000 B', image: 'u:1777305153838-4207eec294f6', text: 'Seven rooms around a private pool court, with open living under one flat planted roof.' },
+    { id: 'bungalow-acre-a', type: 'bungalow', sqyd: 4840, rooms: 8, name: 'One Acre A', image: 'p:8134750', text: 'Eight rooms in stone, timber and glass, with a pool deck and an acre of level lawn.' },
+    { id: 'bungalow-acre-b', type: 'bungalow', sqyd: 4840, rooms: 8, name: 'One Acre B', image: 'p:7598368', featured: true, text: 'Brick, glass and clean flat lines among tall pines: eight rooms, a pool and a true front lawn.' },
 
     { id: 'villa-raw-a', type: 'villa', sqyd: 220, rooms: 6, name: 'Golf Villa A', finish: 'Raw villa', price: 100000000, image: 'u:1680874261352-ed1ee3d1cf01', text: 'A raw shell with six rooms, ready for your own architect and interiors.' },
-    { id: 'villa-raw-b', type: 'villa', sqyd: 220, rooms: 6, name: 'Golf Villa B', finish: 'Raw villa', price: 100000000, image: 'p:7061662', text: 'Six rooms with a glazed garden side. Finish it exactly as you wish.' },
+    { id: 'villa-raw-b', type: 'villa', sqyd: 220, rooms: 6, name: 'Golf Villa B', finish: 'Raw villa', price: 100000000, image: 'p:13203194', text: 'Six rooms with a glazed garden side. Finish it exactly as you wish.' },
     { id: 'villa-corner', type: 'villa', sqyd: 220, rooms: 6, name: 'Corner Villa', finish: 'Fully furnished, corner', price: 120000000, image: 'u:1706808849780-7a04fbac83ef', featured: true, text: 'The corner position, fully furnished. Six rooms, ready to move your family into.' },
 
     { id: 'apartment-3bhk', type: 'apartment', bhk: 3, name: '3 BHK Golf Apartment', finish: 'Golf course facing', price: 24000000, image: 'u:1551361415-69c87624334f', text: 'Three bedrooms and a balcony that faces the golf course.' },
@@ -86,9 +86,9 @@ window.LG = {
 
   /* Extra pictures in the detail view, by property type */
   gallery: {
-    bungalow: ['u:1613545325278-f24b0cae1224', 'u:1616594039964-ae9021a400a0', 'u:1717167398870-510c1c99cafe'],
-    villa: ['u:1600210491892-03d54c0aaf87', 'u:1616594039964-ae9021a400a0', 'u:1758190153295-710199944b73'],
-    apartment: ['u:1618221195710-dd6b41faaea6', 'u:1560185893-a55cbc8c57e8', 'u:1758190153295-710199944b73']
+    bungalow: ['u:1760067537524-a0c0703d9721', 'u:1616594039964-ae9021a400a0', 'u:1717167398870-510c1c99cafe'],
+    villa: ['u:1776362355123-ca966d36e29c', 'u:1616594039964-ae9021a400a0', 'u:1758190153295-710199944b73'],
+    apartment: ['u:1618221195710-dd6b41faaea6', 'u:1793905443892-87a129308e01', 'u:1758190153295-710199944b73']
   },
 
   /* SAMPLE FIGURES. Replace with your real numbers, then delete
