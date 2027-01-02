@@ -2,8 +2,10 @@
   /* the only two backgrounds */
   --paper: #fff;
   --mist: #eaf0ea;
-  /* header: one solid light grey on every part of the page */
-  --bar: #eceeed;
+  /* header: dark bottle green with gold-yellow text, the same on every part of the page */
+  --bar: #0b3528;
+  --bar-text: #f2d16b;
+  --bar-gold: #c9a040;
   /* text and lines */
   --ink: #46564c;
   --soft: #5d6c62;
@@ -53,7 +55,11 @@ a { color: inherit; }
 .link:hover { text-decoration-thickness: 2px; }
 
 /* header */
-.top { position: sticky; top: 0; z-index: 10; background: var(--bar); border-bottom: 1px solid #dcdfdd; }
+.top { position: sticky; top: 0; z-index: 10; --line: rgb(201 160 64 / .35); background: var(--bar); color: var(--bar-text); border-bottom: 1px solid var(--bar-gold); }
+.top .mark { --logo-a: #f2d16b; --logo-b: var(--bar-gold); }
+.top .btn { background: transparent; border-color: var(--bar-gold); color: var(--bar-text); }
+.top .btn:hover { background: var(--bar-text); border-color: var(--bar-text); color: var(--bar); }
+.top :focus-visible { outline-color: var(--bar-text); }
 .top-in { display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .mark { display: inline-flex; --logo-a: #4b7a62; --logo-b: #93bca4; }
 .mark svg { height: 62px; aspect-ratio: 468 / 226; }
@@ -89,13 +95,12 @@ nav .btn { padding: .8rem 1.2rem; }
 .hero-copy { align-self: end; padding: clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 3vw, 3.5rem) clamp(2.5rem, 5vw, 5rem) max(var(--pad), calc((100vw - 1400px) / 2 + var(--pad))); }
 .hero h1 { font-size: clamp(2.6rem, 5vw, 4.75rem); line-height: 1.02; }
 .hero p { margin: 1.5rem 0 2rem; color: var(--soft); max-width: 46ch; }
-.hero-img { height: 100%; min-height: 0; object-position: 50% 90%; }
+.hero-img { height: 100%; min-height: 0; object-position: 50% 50%; }
 
 /* recommended estate */
 .estate { position: relative; }
 .estate-photo { height: clamp(260px, 34vw, 480px); background: var(--mist) 60% 62% / cover; }
 .hero-img, .estate-photo { filter: brightness(1.12) contrast(.88) saturate(.9) opacity(.9); }
-.hero-img { filter: brightness(1.3) contrast(.85) saturate(.9) opacity(.82); }
 .estate-in { position: relative; margin-top: clamp(-6rem, -6vw, -2rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
 .estate-head { background: var(--bg); padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1.75rem, 4vw, 3.5rem) 0 0; max-width: 780px; margin-left: calc(var(--pad) * -1); padding-left: var(--pad); }
 .estate-head h2 { font-size: clamp(2.2rem, 4.8vw, 4rem); margin: .75rem 0 1.25rem; }
