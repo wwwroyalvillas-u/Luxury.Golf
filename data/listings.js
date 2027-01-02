@@ -9,46 +9,38 @@ window.LG = {
     email: 'Luxury.Golf@gmail.com'
   },
 
-  /* The full-screen drone film. Scenes play in this order and loop.
-     `from`/`to` are seconds within the clip, `speed` 1 = normal.
-     `video` holds one file for large screens, one for phones and one for slow
-     connections. To use your own drone footage, put the file in a `media`
-     folder and write for example 'media/estate.mp4' in all three.
-     A scene can also use photo instead of poster and ideo. */
+  /* The words over the full-screen hero film, one block per chapter.
+     The clips themselves, their order and their timing are in js/hero-film.js. */
   film: [
     {
-      tab: 'Golf course', caption: 'It begins on the fairway',
-      text: 'Low sun, long shadows and a green waiting at the end of the walk. This is the view we look for first, because everything else about a golf home follows from the course in front of it.',
-      link: ['See our recommended estate', '#recommended'],
-      poster: 'https://images.pexels.com/videos/10755051/pexels-photo-10755051.jpeg',
-      video: ['https://videos.pexels.com/video-files/10755051/10755051-hd_1920_1080_30fps.mp4', 'https://videos.pexels.com/video-files/10755051/10755051-hd_1280_720_30fps.mp4', 'https://videos.pexels.com/video-files/10755051/10755051-sd_960_540_30fps.mp4'],
-      from: 0, to: 10, speed: 1
+      tab: 'The course', caption: 'The last putt drops',
+      text: 'Golden light, a quiet green, and nobody waiting behind you. This is an ordinary evening when you live on the course.',
+      link: ['See our recommended estate', '#recommended']
     },
     {
-      tab: 'Bungalow', caption: 'A bungalow that stands alone',
-      text: 'Lawn on every side and no shared walls. Five to eight rooms, a swimming pool a few steps from the door, and enough garden for the whole family to be outside together.',
-      link: ['See bungalows and prices', '#bungalows'],
-      photo: 'https://images.unsplash.com/photo-1730382186479-20d2e2c4b58f', /* a still photo with a slow camera drift; Ronaldo Rizzutti, Unsplash License */
-      look: 'lone' /* framing in site.css for this photo; delete if you change it */
+      tab: 'Club house', caption: 'Your table is ready',
+      text: 'Clean modern lines and a long pool above the view. Walk in from the last green; someone is already pouring.',
+      link: ['Ask about club membership', '#contact'], ask: 'I would like to know more about the club house and membership.'
     },
     {
       tab: 'Stud farm', caption: 'Horses on open green',
-      text: 'Wide green paddocks, open air and horses at full stretch. The stud farm lies within the same campus, so children can learn to ride close to home and a morning in the saddle needs no planning.',
-      link: ['See what is on campus', '#recommended'],
-      poster: 'https://cdn.pixabay.com/video/2026/03/03/337896_large.jpg',
-      video: ['media/horses-large.mp4', 'media/horses-medium.mp4', 'media/horses-small.mp4'],
-      note: 'Artist’s impression', /* this clip is AI-generated (Pixabay 337896); delete the line when you use real footage */
-      look: 'herd', /* framing in site.css for this clip; delete if you change it */
-      from: 0, to: 5.4, speed: .7
+      text: 'Wide paddocks, open air and horses at full stretch, all within the same campus.',
+      link: ['See what is on campus', '#recommended']
     },
     {
-      tab: 'Club house', caption: 'Exclusive club house',
-      text: 'Clean modern lines, walls of glass and a long pool beside the lawn. The club house is where the whole campus meets after the last hole, and membership is part of every bungalow price.',
-      link: ['Ask about club membership', '#contact'], ask: 'I would like to know more about the club house and membership.',
-      poster: 'https://images.pexels.com/videos/39576513/architecture-beach-exterior-home-39576513.jpeg',
-      video: ['https://videos.pexels.com/video-files/39576513/16868106_1920_1080_30fps.mp4', 'https://videos.pexels.com/video-files/39576513/16868103_1280_720_30fps.mp4', 'https://videos.pexels.com/video-files/39576513/16868099_960_540_30fps.mp4'],
-      look: 'club', /* framing in site.css for this clip; delete if you change it */
-      from: 1.8, to: 7.1, speed: 0.6
+      tab: 'The arrival', caption: 'The drive home is short',
+      text: 'Leave the car at the steps, with the fairway still in the mirror and the lights on inside.',
+      link: ['Book a visit', '#contact']
+    },
+    {
+      tab: 'The bungalow', caption: 'A door worth opening',
+      text: 'A tall front door, ceilings that go up two floors, and walls with room for the paintings you have been collecting.',
+      link: ['See bungalows and prices', '#bungalows']
+    },
+    {
+      tab: 'Garden and pool', caption: 'Stay out a little longer',
+      text: 'Roses in full flower, a tree by the deck, and a pool that catches the last of the sun.',
+      link: ['See bungalows and prices', '#bungalows']
     }
   ],
 
