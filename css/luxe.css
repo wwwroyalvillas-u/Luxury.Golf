@@ -1,0 +1,109 @@
+/* Green and gold gradients, and hover animations. Loaded after the other styles. */
+:root {
+  --green-deep: #051f17;
+  --green: #0b3528;
+  --green-bright: #17604a;
+  --green-sheen: linear-gradient(100deg, var(--green-deep), var(--green) 28%, var(--green-bright) 62%, var(--green) 84%, var(--green-deep));
+  --gold-sheen: linear-gradient(110deg, #dcb65c, #f9ebc0 45%, #e3c273 62%, #cfa548);
+  --gold-rule: linear-gradient(90deg, transparent, #c9a040 18%, #f6e3a4 50%, #c9a040 82%, transparent);
+  --gold-ink: #8a6413;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- gradients ---------- */
+.top { background: var(--green-sheen); border-image: var(--gold-rule) 1; }
+.hero { background: linear-gradient(135deg, #fff, var(--mist) 45%, #cfe1d5); }
+#bungalows, #apartments, #services, #testimonials { background: none; box-shadow: none; border-image: linear-gradient(#fff, var(--mist) 16%, #d9e7dd 62%, #fff) fill 0 / 0 / 0 100vmax; }
+#testimonials[hidden] ~ .contact { background: linear-gradient(#fff, var(--mist) 22%, #d3e3d8); }
+h1, h2 { color: var(--green); }
+
+.btn { background: var(--gold-sheen) 0 0 / 220% 100%; border-color: #cfa94f; color: var(--green); }
+.btn:hover { background: var(--gold-sheen) 0 0 / 220% 100%; border-color: #b98f35; }
+.btn.quiet { background: none; border-color: var(--green-bright); color: var(--green); }
+.btn.quiet:hover { background: var(--green-sheen); color: var(--bar-text); }
+.top .btn { background: none; }
+.top .btn:hover { background: var(--gold-sheen); color: var(--green); }
+.modes :checked + span { background: var(--gold-sheen); border-color: #cfa94f; color: var(--green); }
+
+.tag { background: var(--green-sheen); color: var(--bar-text); padding: .45rem .85rem; }
+.split div { border-image: linear-gradient(90deg, var(--green-bright), #8fbfa4) 1; }
+.split div:first-child { border-image: linear-gradient(90deg, #c9a040, #f3dc98) 1; }
+.drive i { background: linear-gradient(90deg, #c9a040, #17604a); }
+.four b { background: linear-gradient(160deg, #e0bb60, #8a6413); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.feat-text { background: linear-gradient(rgb(5 31 23 / 0), rgb(5 31 23 / .82) 45%, rgb(5 31 23 / .95)); color: #f4efdc; }
+.feat-text b { color: var(--bar-text); }
+.feat-text .price s { color: #d5dccf; }
+
+footer { background: var(--green-sheen); color: #eadfb8; border-top: 1px solid; border-image: var(--gold-rule) 1; }
+footer .mark { --logo-a: #f2d16b; --logo-b: #c9a040; }
+footer :focus-visible { outline-color: var(--bar-text); }
+.cine .tabs b { background: linear-gradient(90deg, #e3c273, #f9ebc0); }
+
+/* ---------- hover animations ---------- */
+/* menu: a band of light runs through the gold letters while a line opens under them */
+nav a:not(.btn) { position: relative; font-weight: 500; background: linear-gradient(100deg, #f2d16b 42%, #fffdf2 50%, #f2d16b 58%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+nav a:not(.btn)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.3rem; height: 1.5px; background: var(--gold-rule); transform: scaleX(0); transition: transform .45s var(--ease); }
+nav a:not(.btn):is(:hover, :focus-visible) { text-decoration: none; }
+nav a:not(.btn):is(:hover, :focus-visible)::after { transform: none; }
+
+/* text links: the gold line draws itself again */
+.link, .more { text-decoration: none; background: linear-gradient(90deg, #c9a040, #8a6413) 0 100% / 100% 1.5px no-repeat; padding-bottom: .2em; transition: color .3s; }
+.more::after { content: '\2192'; display: inline-block; margin-left: .45em; opacity: 0; transform: translateX(-.6em); transition: opacity .3s, transform .45s var(--ease); }
+.film .link { background-image: linear-gradient(90deg, #f6e3a4, #c9a040); }
+
+/* titles that fill with gold from left to right */
+.card h3, .services dt, .campus b, .direct a, .foot a { width: fit-content; background: linear-gradient(90deg, var(--to, var(--gold-ink)) 50%, var(--from, var(--green)) 50%) 100% 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; transition: background-position .55s var(--ease), transform .45s var(--ease); }
+.card h3, .services dt, .campus b { padding-bottom: .18em; margin-bottom: -.18em; }
+.services dt { margin-bottom: .32em; }
+.foot a { --from: #f2d16b; --to: #fff; }
+
+.btn { position: relative; overflow: hidden; transition: background-position .6s var(--ease), color .25s, transform .35s var(--ease), box-shadow .35s; }
+.btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .6) 50%, transparent 65%); transform: translateX(-110%); pointer-events: none; }
+
+.card .pic { transition: box-shadow .5s; }
+.campus figure { overflow: hidden; }
+.campus img { transition: transform .8s var(--ease); }
+.services div { border-top: 0; position: relative; }
+.services div::before, .services div::after { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: var(--sage); }
+.services div::after { height: 2px; background: linear-gradient(90deg, #c9a040, #f3dc98); transform: scaleX(0); transform-origin: 0 0; transition: transform .6s var(--ease); }
+.feat-text b { transition: transform .5s var(--ease); }
+.mark svg { transition: transform .5s var(--ease); }
+
+@media (hover: hover) {
+  nav a:not(.btn):hover { animation: shine .9s var(--ease); }
+  .link:hover, .card a:hover .more { animation: draw .6s var(--ease); }
+  .link:hover { color: var(--gold-ink); }
+  .film .link:hover { color: #fbe7a8; }
+  .card a:hover .more::after { opacity: 1; transform: none; }
+  .card a:hover h3, .services div:hover dt, .campus figure:hover b, .direct a:hover, .foot a:hover { background-position: 0 0; text-decoration: none; }
+  .services div:hover dt { transform: translateX(.4rem); }
+  .services div:hover::after { transform: none; }
+  .btn:hover { transform: translateY(-2px); background-position: 100% 0; box-shadow: 0 8px 20px rgb(5 31 23 / .2); }
+  .btn:hover::after { transform: translateX(110%); transition: transform .8s var(--ease); }
+  .card a:hover .pic { box-shadow: 0 14px 34px rgb(5 31 23 / .22); }
+  .campus figure:hover img { transform: scale(1.035); }
+  .feat-item:hover .feat-text b { transform: translateY(-.35rem); }
+  a.mark:hover svg { transform: scale(1.04); }
+  .film-bar button:hover, .tour-bar button:hover { text-decoration-color: #e3c273; }
+}
+@keyframes shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes draw { from { background-size: 0 1.5px; } to { background-size: 100% 1.5px; } }
+
+/* ---------- phones ---------- */
+@media (max-width: 1080px) {
+  nav { background: linear-gradient(165deg, var(--green), var(--green-bright) 55%, var(--green-deep)); }
+  nav a:not(.btn)::after { bottom: -1px; }
+}
+@media (max-width: 640px) {
+  .dock a { background: var(--green-sheen); color: var(--bar-text); border-color: #c9a040; }
+  .dock a:last-child { background: var(--gold-sheen); color: var(--green); border-color: #cfa94f; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .btn:hover, .btn:hover::after { transform: none; }
+  .btn::after { display: none; }
+}
+@media (forced-colors: active) {
+  nav a:not(.btn), .card h3, .services dt, .campus b, .direct a, .foot a, .four b { background: none; color: LinkText; }
+}
